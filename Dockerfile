@@ -38,7 +38,8 @@ FROM alpine:3.25
 ARG APP_UID=10001
 ARG APP_GID=10001
 
-RUN apk add --no-cache tzdata \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache tzdata \
     && addgroup \
         -S \
         -g "${APP_GID}" \
