@@ -11,7 +11,7 @@ import (
 )
 
 func TestOpenMeteoReader(t *testing.T) {
-	read := apiinfra.NewOpenMeteoReader()
+	read := apiinfra.NewOpenMeteoReader(apiinfra.OpenMeteoAPI, 41.4, 2.2)
 	slot := forecast.Tomorrow()
 	weath, err := read.Read(t.Context(), slot)
 	require.NoError(t, err)

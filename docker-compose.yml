@@ -15,6 +15,8 @@ services:
         - INFLUXDB_TOKEN=${INFLUXDB_TOKEN:-my-super-token}
         - INFLUXDB_ORG=${INFLUXDB_ORG:-water-system}
         - INFLUXDB_BUCKET=${INFLUXDB_BUCKET:-bonsai-data}
+        - OPEN_METEO_LATITUDE=${OPEN_METEO_LATITUDE:-41.4}
+        - OPEN_METEO_LONGITUDE=${OPEN_METEO_LONGITUDE:-2.2}
         - OTEL_EXPORTER_OTLP_ENDPOINT=http://lgtm:4318
         - OTEL_TRACES_SAMPLER=always_on
         - OTEL_EXPORTER_OTLP_PROTOCOL=grpc

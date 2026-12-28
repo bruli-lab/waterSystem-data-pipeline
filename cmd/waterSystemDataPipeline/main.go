@@ -191,7 +191,7 @@ func forecastCron(ctx context.Context, c *cron.Cron, pred *forecast.Prediction, 
 
 func buildForecastPrediction(conf *config.Config, log *slog.Logger) *forecast.Prediction {
 	foreCastWeathRepo := influxdb2.NewForecastWeatherRepository(conf.InfluxDBURL, conf.InfluxDBToken, conf.InfluxDBOrg, conf.InfluxDBBucket)
-	opMetReader := apiinfra.NewOpenMeteoReader()
+	opMetReader := apiinfra.NewOpenMeteoReader(apiinfra.OpenMeteoAPI, conf.OpenMeteoLatitude, conf.OpenMeteoLongitude)
 	return forecast.NewPrediction(opMetReader, foreCastWeathRepo, log)
 }
 

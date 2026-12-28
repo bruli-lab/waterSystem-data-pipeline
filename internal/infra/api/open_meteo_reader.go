@@ -13,11 +13,7 @@ import (
 	"github.com/bruli-lab/waterSystem-data-pipeline/internal/domain/forecast"
 )
 
-const (
-	OpenMeteoAPI = "https://api.open-meteo.com/v1/forecast"
-	Latitude     = 41.5451707
-	Longitude    = 2.1032168
-)
+const OpenMeteoAPI = "https://api.open-meteo.com/v1/forecast"
 
 var items = []string{"temperature_2m", "relative_humidity_2m", "precipitation", "cloudcover", "shortwave_radiation"}
 
@@ -34,16 +30,19 @@ type HourlyData struct {
 }
 
 type OpenMeteoReader struct {
-	client *http.Client
+	client    *http.Client
+	apiURL    string
+	latitude  float64
+	longitude float64
 }
 
 func (o OpenMeteoReader) Read(ctx context.Context, slot *forecast.Slot) ([]*forecast.Weather, error) {
 	it := strings.Join(items, ",")
 	url := fmt.Sprintf(
 		"%s?latitude=%v&longitude=%v&hourly=%s&start_date=%s&end_date=%s&timezone=auto",
-		OpenMeteoAPI,
-		Latitude,
-		Longitude,
+		o.apiURL,
+		o.latitude,
+		o.longitude,
 		it,
 		slot.From().Format("2006-01-02"),
 		slot.To().Format("2006-01-02"),
@@ -123,6 +122,11 @@ func (o OpenMeteoReader) Read(ctx context.Context, slot *forecast.Slot) ([]*fore
 	return weather, nil
 }
 
-func NewOpenMeteoReader() *OpenMeteoReader {
-	return &OpenMeteoReader{client: &http.Client{Timeout: 20 * time.Second}}
+func NewOpenMeteoReader(apiURL string, latitude, longitude float64) *OpenMeteoReader {
+	return &OpenMeteoReader{
+		client:    &http.Client{Timeout: 20 * time.Second},
+		apiURL:    apiURL,
+		latitude:  latitude,
+		longitude: longitude,
+	}
 }

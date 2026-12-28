@@ -96,6 +96,8 @@ The application is fully configured via environment variables:
 | `INFLUXDB_TOKEN`    | InfluxDB authentication token                    | `your-token`                           |
 | `INFLUXDB_ORG`      | InfluxDB organization name                       | `home`                                 |
 | `INFLUXDB_BUCKET`   | Target bucket for time-series data               | `bonsai-data`                          |
+| `OPEN_METEO_LATITUDE` | Latitude of the weather forecast               | `41.4`                                 |
+| `OPEN_METEO_LONGITUDE` | Longitude of the weather forecast             | `2.2`                                  |
 
 ---
 
@@ -108,3 +110,5 @@ INFLUXDB_URL=http://influxdb:80
 INFLUXDB_TOKEN=my-super-token
 INFLUXDB_ORG=home
 INFLUXDB_BUCKET=bonsai-data
+OPEN_METEO_LATITUDE=41.4
+OPEN_METEO_LONGITUDE=2.2

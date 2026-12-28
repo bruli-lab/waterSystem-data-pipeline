@@ -75,6 +75,18 @@ spec:
                   name: influxdb-secret
                   key: bucket
 
+            - name: OPEN_METEO_LATITUDE
+              valueFrom:
+                secretKeyRef:
+                  name: open-meteo-secret
+                  key: latitude
+
+            - name: OPEN_METEO_LONGITUDE
+              valueFrom:
+                secretKeyRef:
+                  name: open-meteo-secret
+                  key: longitude
+
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               value: http://otel-collector.observability.svc.cluster.local:4318
 
